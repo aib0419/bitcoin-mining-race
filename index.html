@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#080b12" />
+  <title>Bitcoin Mining Race</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="eyebrow">BITCOIN MINING RACE</div>
+      <h1>次のブロックを<br />最初に掘り当てろ。</h1>
+      <p class="lead">Nonceを変えながらSHA-256を計算し、Target未満のハッシュを探す体験です。本物のBTCは使用しません。</p>
+    </header>
+
+    <section class="status-strip">
+      <div><span>接続</span><strong id="connection">接続中</strong></div>
+      <div><span>参加者</span><strong id="participantCount">0</strong></div>
+      <div><span>難易度</span><strong id="difficulty">-</strong></div>
+      <div><span>状態</span><strong id="roundStatus">待機中</strong></div>
+    </section>
+
+    <section class="card join-card" id="joinCard">
+      <label for="name">マイナー名</label>
+      <div class="join-row">
+        <input id="name" maxlength="24" placeholder="例：平田マイナー" />
+        <button id="joinButton">参加する</button>
+      </div>
+    </section>
+
+    <section class="card mining-card">
+      <div class="block-visual">
+        <div class="block-label">BLOCK CANDIDATE</div>
+        <div class="hash-label">前のブロックのハッシュ</div>
+        <code id="previousHash">---</code>
+        <div class="transactions" id="transactions"></div>
+      </div>
+
+      <div class="metrics">
+        <div><span>Nonce</span><strong id="nonce">0</strong></div>
+        <div><span>試行回数</span><strong id="attempts">0</strong></div>
+        <div><span>計算速度</span><strong id="hashrate">0 H/s</strong></div>
+      </div>
+
+      <div class="latest-hash">
+        <span>最新のハッシュ</span>
+        <code id="latestHash">まだ計算していません</code>
+      </div>
+
+      <button class="mine-button" id="mineButton" disabled>司会者のスタートを待っています</button>
+      <p class="hint" id="hint">名前を入力して参加してください。</p>
+    </section>
+
+    <section class="card winner-card hidden" id="winnerCard">
+      <div class="winner-kicker">BLOCK MINED</div>
+      <h2 id="winnerName">勝者</h2>
+      <p id="winnerDetail"></p>
+      <code id="winnerHash"></code>
+    </section>
+
+    <section class="card host-card hidden" id="hostCard">
+      <div class="section-heading">
+        <h2>司会者コントロール</h2>
+        <span>URL末尾：?host=1</span>
+      </div>
+
+      <label for="adminKey">司会者キー</label>
+      <input id="adminKey" type="password" value="bitcoin" />
+
+      <label for="difficultyBits">難易度 bits</label>
+      <input id="difficultyBits" type="number" min="10" max="25" value="17" />
+      <p class="field-note">会場テストは16〜18推奨。数字が1増えると、平均試行回数は約2倍。</p>
+
+      <label for="transactionInput">ブロックに入れる取引（1行1件）</label>
+      <textarea id="transactionInput" rows="5">平田 → 田中 : 0.10 BTC
+佐藤 → 鈴木 : 0.03 BTC
+山田 → 高橋 : 0.25 BTC</textarea>
+
+      <div class="host-actions">
+        <button id="startButton">全員一斉スタート</button>
+        <button class="secondary" id="resetButton">待機状態に戻す</button>
+      </div>
+
+      <div class="share-url">
+        <span>参加者に共有するURL</span>
+        <code id="shareUrl"></code>
+      </div>
+    </section>
+
+    <section class="card leaderboard-card">
+      <div class="section-heading">
+        <h2>勝者履歴</h2>
+        <span>最初に検証された人が勝利</span>
+      </div>
+      <ol id="leaderboard"></ol>
+    </section>
+  </main>
+
+  <div class="flash hidden" id="flash"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+【Windowsでの起動方法】
+
+1. Node.jsのLTS版をインストール
+   https://nodejs.org/
+
+2. このフォルダの start_windows.bat をダブルクリック
+
+3. 黒い画面を閉じずに、ブラウザで開く
+   参加者画面
+   http://localhost:3000/
+
+   司会者画面
+   http://localhost:3000/?host=1
+
+4. 司会者キーは bitcoin
+
+【同じWi-Fiのスマホから参加する】
+
+1. Windowsの検索欄で「cmd」と入力してコマンドプロンプトを開く
+2. ipconfig と入力
+3. IPv4 アドレスを確認
+   例: 192.168.1.20
+4. スマホで次を開く
+   http://192.168.1.20:3000/
+
+※会社Wi-Fiでは端末間通信が禁止されている場合があります。
+※Windows Defenderの確認が出たら、プライベートネットワークを許可してください。
