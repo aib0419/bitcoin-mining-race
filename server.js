@@ -15,7 +15,7 @@ const io = new Server(server, {
   cors: { origin: false }
 });
 
-app.use(express.static(path.join(__dirname, "public")));
+app.use(express.static(__dirname));
 
 let participants = new Map();
 let leaderboard = [];

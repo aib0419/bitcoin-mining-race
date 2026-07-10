@@ -1,57 +1,32 @@
-【インターネット公開手順（Render版）】
+【GitHubへ入れる手順】
 
-このサイトはNode.jsとリアルタイム通信を使うため、
-ファイルをブラウザで開くだけでは動きません。
-RenderなどのWebサーバーへ公開します。
+1. このZIPを展開
+2. GitHubの bitcoin-mining-race を開く
+3. Add file → Upload files
+4. 展開したフォルダ内のファイルをすべてドラッグ
+5. Commit changes を押す
 
-準備するもの
-・GitHubアカウント
-・Renderアカウント
+トップ画面に以下が並べばOKです。
 
-1. GitHubで新しいリポジトリを作る
-   リポジトリ名の例：bitcoin-mining-race
+index.html
+style.css
+app.js
+server.js
+package.json
+render.yaml
 
-2. このZIPを展開し、bitcoin-mining-raceフォルダ内のファイルを
-   GitHubの「Add file」→「Upload files」からすべてアップロードする
+【Render公開】
 
-3. Renderにログインする
+1. Renderで New + → Blueprint
+2. bitcoin-mining-race を選ぶ
+3. Apply
+4. 公開URLが出るまで待つ
 
-4. 「New」→「Blueprint」を選択する
+参加者URL:
+https://公開URL/
 
-5. 先ほど作ったGitHubリポジトリを選択する
+司会者URL:
+https://公開URL/?host=1
 
-6. render.yamlが自動で読み込まれるので「Apply」を押す
-
-7. 数分待つ
-
-8. 公開URLが表示される
-   参加者用：
-   https://発行されたURL/
-
-   司会者用：
-   https://発行されたURL/?host=1
-
-【司会者キーについて】
-
-Renderのサービス画面
-→ Environment
-→ ADMIN_KEY
-で確認または好きな文字へ変更できます。
-
-【本番前の確認】
-
-・参加者画面をスマホ2台以上で開く
-・それぞれ違う名前で参加
-・司会者画面で難易度17を指定
-・全員一斉スタート
-・勝者が全端末に表示されるか確認
-
-【難易度】
-
-16：早め
-17：標準
-18：参加者が多い場合
-19以上：長くなる可能性あり
-
-※無料プランは一定時間アクセスがないと起動に少し時間がかかる場合があります。
-　本番の10分前に司会者画面を開いておいてください。
+司会者キー:
+bitcoin
